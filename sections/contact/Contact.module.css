@@ -1,0 +1,187 @@
+.section {
+  padding: 120px 48px 100px;
+  position: relative;
+}
+
+.topRule {
+  position: absolute;
+  top: 0;
+  left: 48px;
+  right: 48px;
+  height: 1px;
+  background: var(--border);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+/* ── Left ── */
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.label { opacity: 0; }
+
+.heading {
+  color: var(--fg);
+  will-change: clip-path, transform;
+}
+
+.headingAccent {
+  color: var(--accent);
+  font-style: italic;
+}
+
+.sub {
+  font-size: 16px;
+  max-width: 320px;
+}
+
+.magnetWrap {
+  margin-top: 8px;
+}
+
+.magnetBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: clamp(16px, 1.4vw, 22px);
+  font-weight: 500;
+  color: var(--fg);
+  text-decoration: none;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 14px 28px;
+  transition: border-color 0.35s ease, background 0.35s ease, color 0.35s ease;
+  will-change: transform;
+}
+
+.magnetBtn:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.magnetArrow {
+  transition: transform 0.35s var(--ease-out-expo);
+  color: inherit;
+}
+
+.magnetBtn:hover .magnetArrow {
+  transform: translate(3px, -3px);
+}
+
+/* ── Form ── */
+.right { padding-top: 64px; }
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  will-change: transform, opacity;
+}
+
+.fieldLabel {
+  color: var(--fg-muted);
+}
+
+.input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
+  padding: 8px 0;
+  width: 100%;
+  resize: none;
+  caret-color: var(--accent);
+}
+
+.input::placeholder { color: var(--fg-subtle); }
+
+.textarea {
+  line-height: 1.6;
+}
+
+.inputLine {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--border);
+  transition: background 0.3s ease;
+}
+
+.field:focus-within .inputLine {
+  background: var(--fg-muted);
+}
+
+/* ── Submit ── */
+.submitWrap { margin-top: 8px; }
+
+.submitBtn {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--bg);
+  background: var(--fg);
+  border: none;
+  border-radius: 100px;
+  padding: 16px 36px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s ease, letter-spacing 0.3s ease;
+  letter-spacing: -0.01em;
+}
+
+.submitBtn:hover {
+  background: var(--accent);
+  transform: scale(1.03);
+}
+
+.submitSending {
+  background: var(--fg-muted) !important;
+  cursor: wait;
+  letter-spacing: 0.05em;
+}
+
+.submitSent {
+  background: var(--accent) !important;
+  color: var(--bg) !important;
+  cursor: default;
+}
+
+@media (max-width: 900px) {
+  .section { padding: 80px 24px; }
+  .inner { grid-template-columns: 1fr; gap: 56px; }
+  .topRule { left: 24px; right: 24px; }
+  .right { padding-top: 0; }
+}
+
+/* ── Validation ── */
+.inputError + .inputLine { background: #ff4d4d !important; }
+
+.errorMsg {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #ff6b6b;
+  margin-top: 4px;
+  display: block;
+}

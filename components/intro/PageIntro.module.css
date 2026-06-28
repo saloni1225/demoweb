@@ -1,0 +1,56 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  clip-path: inset(0 0 0% 0);
+  will-change: clip-path;
+}
+
+.inner {
+  width: calc(100% - 96px);
+  max-width: 1400px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.word {
+  font-family: var(--font-display);
+  font-size: clamp(64px, 10vw, 140px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--fg);
+  line-height: 1;
+  clip-path: inset(0 100% 0 0);
+  will-change: clip-path;
+}
+
+.bottom {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.bar {
+  flex: 1;
+  height: 1px;
+  background: var(--fg-muted);
+  transform-origin: left;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+.counter {
+  font-size: 13px;
+  color: var(--fg-muted);
+  min-width: 28px;
+  text-align: right;
+}
+
+@media (max-width: 768px) {
+  .inner { width: calc(100% - 48px); }
+}

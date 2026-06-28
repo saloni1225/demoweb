@@ -1,0 +1,113 @@
+.footer {
+  background: var(--bg-card);
+  position: relative;
+  overflow: hidden;
+  padding: 80px 48px 0;
+}
+
+.topRule {
+  position: absolute;
+  top: 0;
+  left: 48px;
+  right: 48px;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── Top ── */
+.top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  margin-bottom: 80px;
+}
+
+.topLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.logoMark {
+  font-size: 13px;
+  letter-spacing: 0.15em;
+  color: var(--fg);
+}
+
+.tagline {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--fg-muted);
+  max-width: 280px;
+}
+
+.topRight {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+.linksCol {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.colLabel {
+  color: var(--fg-subtle);
+  margin-bottom: 4px;
+}
+
+.footLink {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--fg-muted);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.footLink:hover { color: var(--fg); }
+
+/* ── Wordmark ── */
+.wordmark {
+  font-family: var(--font-display);
+  font-size: clamp(80px, 14vw, 200px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  /* Outlined text: webkit + standard fallback */
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(240, 237, 232, 0.08);
+  /* Firefox fallback — text-stroke not supported, use low-opacity fill */
+  @supports not (-webkit-text-stroke: 1px transparent) {
+    color: rgba(240, 237, 232, 0.05);
+  }
+  line-height: 0.85;
+  user-select: none;
+  will-change: transform, opacity;
+  margin-bottom: -0.08em;
+}
+
+/* ── Bottom ── */
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+}
+
+.copy { color: var(--fg-subtle); }
+
+@media (max-width: 900px) {
+  .footer { padding: 60px 24px 0; }
+  .topRule { left: 24px; right: 24px; }
+  .top { grid-template-columns: 1fr; gap: 48px; }
+  .topRight { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 560px) {
+  .topRight { grid-template-columns: 1fr 1fr; }
+  .bottom { flex-direction: column; gap: 8px; align-items: flex-start; }
+}

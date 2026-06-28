@@ -1,0 +1,133 @@
+.section {
+  padding-top: 120px;
+  background: var(--bg);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 0 48px 64px;
+}
+
+.label { opacity: 0; }
+
+.intro {
+  color: var(--fg);
+  will-change: clip-path, transform;
+}
+
+/* ── Pin zone ── */
+.pinWrap {
+  overflow: hidden;
+  width: 100%;
+}
+
+.pinInner {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 0 48px;
+}
+
+.track {
+  display: flex;
+  gap: 24px;
+  padding-right: 48px;
+  will-change: transform;
+}
+
+/* ── Card ── */
+.card {
+  flex-shrink: 0;
+  width: clamp(320px, 28vw, 420px);
+  height: clamp(380px, 48vh, 500px);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  transition: border-color 0.35s ease;
+}
+
+.card:hover {
+  border-color: rgba(240, 237, 232, 0.18);
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.cardNum {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.cardDivider {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.cardTitle {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 2.8vw, 40px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  color: var(--fg);
+  margin-bottom: 20px;
+}
+
+.cardDesc {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--fg-muted);
+  flex: 1;
+}
+
+.cardTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.cardTag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 5px 12px;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.card:hover .cardTag {
+  color: var(--fg);
+  border-color: rgba(240, 237, 232, 0.2);
+}
+
+@media (max-width: 768px) {
+  .header { padding: 0 24px 48px; }
+  .pinInner { padding: 0 24px; }
+  .card { width: 80vw; }
+}
+
+/* Mobile: vertical stack, no pin */
+@media (max-width: 768px) {
+  .pinWrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .pinInner { height: auto; padding: 0 24px 40px; }
+  .track { flex-wrap: nowrap; padding-right: 24px; }
+  .card { width: 80vw; min-width: 280px; height: auto; min-height: 360px; }
+}

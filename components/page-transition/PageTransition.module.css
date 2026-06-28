@@ -1,0 +1,20 @@
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 8000;
+  background: var(--accent);
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 48px;
+  clip-path: inset(0 0 100% 0);
+  will-change: clip-path;
+  pointer-events: none;
+}
+
+.label {
+  color: var(--bg);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  opacity: 0;
+}
